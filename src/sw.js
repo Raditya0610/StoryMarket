@@ -8,7 +8,6 @@ const SHELL_FILES = [
   '/manifest.json',
   '/images/icon-192x192.png',
   '/images/icon-512x512.png'
-  // Tambahkan file lain jika ada
 ];
 
 self.addEventListener('install', event => {
@@ -110,4 +109,69 @@ self.addEventListener('notificationclick', function(event) {
       }
     })
   );
+});
+
+importScripts('https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js');
+
+// Ensure Workbox is loaded
+if (workbox) {
+  console.log("Workbox is loaded.");
+} else {
+  console.log("Workbox failed to load.");
+}
+
+// Precache files for offline use
+workbox.precaching.precacheAndRoute([
+  '/index.html',
+  '/src/styles/style.css',
+  '/src/images/favicon.png',
+  // Add all important files you want to cache here
+]);
+
+// Register runtime caching strategies
+workbox.routing.registerRoute(
+  // Example for caching images
+  new RegExp('/src/images/'),
+  new workbox.strategies.StaleWhileRevalidate({
+    cacheName: 'image-cache',
+    plugins: [
+      new workbox.expiration.ExpirationPlugin({
+        maxEntries: 50,
+        maxAgeSeconds: 60 * 60 * 24, // Cache for 1 day
+      }),
+    ],
+  })
+);
+
+workbox.routing.registerRoute(
+  // Example for caching API responses
+  ({url}) => url.origin === 'https://calm-music-api.dicoding.dev',
+  new workbox.strategies.StaleWhileRevalidate({
+    cacheName: 'calm-api',
+  })
+);
+
+// Handle push notifications
+self.addEventListener('push', (event) => {
+  const data = event.data.json();
+  const title = data.title || 'Default Title';
+  const options = {
+    body: data.body || 'Default Body',
+    icon: data.icon || '/src/images/favicon.png',
+    badge: data.badge || '/src/images/badge.png',
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+// Handle notification click event
+self.addEventListener('notificationclick', (event) => {
+  const notification = event.notification;
+  const action = event.action;
+
+  notification.close();
+
+  if (action === 'open') {
+    clients.openWindow(notification.data.url);
+  }
 });

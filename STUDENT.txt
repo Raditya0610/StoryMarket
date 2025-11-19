@@ -1,2 +1,2 @@
-APP_URL=<url_aplikasi>
+APP_URL=https://Raditya0610.github.io/StoryMarket
 MAP_SERVICE_API_KEY=<api_key>

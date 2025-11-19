@@ -10,9 +10,18 @@ const app = new App({
 console.log('StoryMarket App initialized');
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.addEventListener('message', (event) => {
-    if (event.data && event.data.type === 'PUSH_RECEIVED') {
-      RecentNotification.saveFromServiceWorker(event.data.notification);
-    }
+  navigator.serviceWorker.register('/sw.js').then(registration => {
+    console.log('Service Worker registered:', registration);
+
+    registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: 'BCCs2eonMI-6H2ctvFaWg-UYdDv387Vno_bzUzALpB442r2lCnsHmtrx8biyPi_E-1fSGABK_Qs_GlvPoJJqxbk' 
+    }).then(subscription => {
+      console.log('Subscribed to push notifications:', subscription);
+    }).catch(error => {
+      console.error('Push subscription failed:', error);
+    });
+  }).catch(error => {
+    console.error('Service Worker registration failed:', error);
   });
 }
