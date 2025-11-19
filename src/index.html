@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StoryMarket - Share and discover stories with location">
+  <meta name="theme-color" content="#3742fa">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="StoryMarket">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+  
+  <title>StoryMarket - Share Your Stories</title>
+
+  <link rel="manifest" href="/manifest.json">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+    crossorigin="" />
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+    crossorigin=""></script>
+    
+  <script>
+    navigator.serviceWorker.register('/sw.js');
+  </script>
+
+  <style>
+    body {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    body.loaded {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip to content link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header id="app-header" role="banner">
+  </header>
+
+  <main id="main-content" role="main">
+    <!-- Main content will be injected here by JavaScript -->
+    <div id="app" aria-live="polite"></div>
+  </main>
+
+  <footer id="app-footer" role="contentinfo">
+    <p>&copy; 2024 StoryMarket. All rights reserved.</p>
+  </footer>
+  
+  <script type="module" src="./src/index.js"></script>
+  
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+  </script>
+</body>
+</html>
